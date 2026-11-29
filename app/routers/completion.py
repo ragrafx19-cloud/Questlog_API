@@ -6,6 +6,7 @@ from app.models.character import Character
 from app.models.quest import Quest
 from app.models.completion import Completion
 from app.schemas.completion import CompletionResponse
+from app.utils.calculations import calculate_level
 
 router = APIRouter(
     prefix="/quests",
@@ -54,6 +55,10 @@ def complete_quest(
     db.add(completion)
 
     character.xp += quest.xp_reward
+    
+    character.level = calculate_level(
+    character.xp
+)
 
     db.commit()
 
