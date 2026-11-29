@@ -11,5 +11,9 @@ class CharacterResponse(BaseModel):
     level: int
     xp: int
 
+    strength: int
+    intelligence: int
+    dexterity: int
+
     class Config:
         from_attributes = True

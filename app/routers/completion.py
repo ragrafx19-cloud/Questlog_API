@@ -55,10 +55,17 @@ def complete_quest(
     db.add(completion)
 
     character.xp += quest.xp_reward
-    
+
+    old_level = character.level
+
     character.level = calculate_level(
-    character.xp
-)
+        character.xp
+    )
+
+    if character.level > old_level:
+        character.strength += 1
+        character.intelligence += 1
+        character.dexterity += 1
 
     db.commit()
 
