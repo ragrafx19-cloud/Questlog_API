@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -35,3 +35,25 @@ def get_characters(
     db: Session = Depends(get_db)
 ):
     return db.query(Character).all()
+
+@router.get(
+    "/{character_id}",
+    response_model=CharacterResponse
+)
+def get_character(
+    character_id: int,
+    db: Session = Depends(get_db)
+):
+    character = (
+        db.query(Character)
+        .filter(Character.id == character_id)
+        .first()
+    )
+
+    if not character:
+        raise HTTPException(
+            status_code=404,
+            detail="Character not found"
+        )
+
+    return character
