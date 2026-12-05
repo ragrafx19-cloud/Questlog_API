@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, ForeignKey
+from sqlalchemy import Column, Integer, ForeignKey, Boolean
 
 from app.core.database import Base
 
@@ -16,4 +16,9 @@ class Inventory(Base):
     item_id = Column(
         Integer,
         ForeignKey("items.id")
+    )
+
+    equipped = Column(
+        Boolean,
+        default=False
     )

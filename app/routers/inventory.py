@@ -109,33 +109,20 @@ def equip_item(
     }
 
 
-@router.post(
-    "/{character_id}/equip/{item_id}"
+@router.get(
+    "/{character_id}/equipment"
 )
-def equip_item(
+def get_equipment(
     character_id: int,
-    item_id: int,
     db: Session = Depends(get_db)
 ):
-    inventory_item = (
+    equipped_items = (
         db.query(Inventory)
         .filter(
             Inventory.character_id == character_id,
-            Inventory.item_id == item_id
+            Inventory.equipped == True
         )
-        .first()
+        .all()
     )
 
-    if not inventory_item:
-        raise HTTPException(
-            status_code=404,
-            detail="Item not found in inventory"
-        )
-
-    inventory_item.equipped = True
-
-    db.commit()
-
-    return {
-        "message": "Item equipped"
-    }
+    return equipped_items
