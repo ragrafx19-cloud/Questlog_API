@@ -125,4 +125,17 @@ def get_equipment(
         .all()
     )
 
-    return equipped_items
+    items = []
+
+    for inventory_item in equipped_items:
+        item = (
+            db.query(Item)
+            .filter(
+                Item.id == inventory_item.item_id
+            )
+            .first()
+        )
+
+        items.append(item)
+
+    return items
