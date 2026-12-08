@@ -8,6 +8,9 @@ from app.schemas.character import (
     CharacterResponse,
 )
 
+from app.models.inventory import Inventory
+from app.models.item import Item
+
 router = APIRouter(
     prefix="/characters",
     tags=["Characters"]
@@ -55,5 +58,28 @@ def get_character(
             status_code=404,
             detail="Character not found"
         )
+
+    equipped_items = (
+        db.query(Inventory)
+        .filter(
+            Inventory.character_id == character.id,
+            Inventory.equipped == True
+        )
+        .all()
+    )
+
+    bonus_strength = 0
+
+    for inventory_item in equipped_items:
+        item = (
+            db.query(Item)
+            .filter(Item.id == inventory_item.item_id)
+            .first()
+        )
+
+        if item:
+            bonus_strength += item.attack
+
+    character.strength += bonus_strength
 
     return character
