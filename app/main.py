@@ -22,6 +22,13 @@ app = FastAPI(
     title="QuestLog API"
 )
 
+@app.get("/")
+def root():
+    return {
+        "message": "Welcome to QuestLog API",
+        "docs": "/docs"
+    }
+
 app.include_router(character.router)
 app.include_router(quest.router)
 app.include_router(completion.router)
