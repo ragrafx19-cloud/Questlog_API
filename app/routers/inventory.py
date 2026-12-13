@@ -139,3 +139,35 @@ def get_equipment(
         items.append(item)
 
     return items
+
+
+@router.post(
+    "/{character_id}/unequip/{item_id}"
+)
+def unequip_item(
+    character_id: int,
+    item_id: int,
+    db: Session = Depends(get_db)
+):
+    inventory_item = (
+        db.query(Inventory)
+        .filter(
+            Inventory.character_id == character_id,
+            Inventory.item_id == item_id
+        )
+        .first()
+    )
+
+    if not inventory_item:
+        raise HTTPException(
+            status_code=404,
+            detail="Item not found in inventory"
+        )
+
+    inventory_item.equipped = False
+
+    db.commit()
+
+    return {
+        "message": "Item unequipped"
+    }

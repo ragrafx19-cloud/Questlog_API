@@ -18,11 +18,13 @@ router = APIRouter(
 def create_quest(
     quest: QuestCreate,
     db: Session = Depends(get_db)
+    
 ):
     new_quest = Quest(
         title=quest.title,
         description=quest.description,
-        xp_reward=quest.xp_reward
+        xp_reward=quest.xp_reward,
+        item_reward_id=quest.item_reward_id
     )
 
     db.add(new_quest)
